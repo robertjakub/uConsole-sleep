@@ -1,5 +1,6 @@
 import os
 
+
 def find_power_key():
     EVENT_PATH = "/dev/input/by-path"
 
@@ -10,6 +11,7 @@ def find_power_key():
             return pwr_evt_path
 
     return ""
+
 
 if __name__ == "__main__":
     print(find_power_key())

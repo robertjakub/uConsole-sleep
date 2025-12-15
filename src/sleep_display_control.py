@@ -1,9 +1,10 @@
 import os
+
 import uinput
+
+from find_backlight import find_backlight
 from find_drm_panel import find_drm_panel
 from find_framebuffer import find_framebuffer
-from find_backlight import find_backlight
-
 
 DISABLE_POWER_OFF_DRM = os.environ.get("DISABLE_POWER_OFF_DRM") == "yes"
 
@@ -22,11 +23,12 @@ if not backlight_path:
 
 uinput_path = "/dev/uinput"
 if not os.path.exists(uinput_path):
-    raise FileNotFoundError(f"{file_path} 파일이 존재하지 않습니다.")
+    raise FileNotFoundError(f"{file_path} file does not exist.")
 
 uinput_device = uinput.Device([uinput.KEY_SLEEP, uinput.KEY_WAKEUP])
 
 status_path = os.path.join(backlight_path, "bl_power")
+
 
 def toggle_display():
     global drm_panel_path
@@ -40,7 +42,7 @@ def toggle_display():
             screen_state = f.read().strip()
 
         if screen_state == "4":
-            #on
+            # on
             with open(os.path.join(framebuffer_path, "blank"), "w") as f:
                 f.write("0")
             with open(os.path.join(backlight_path, "bl_power"), "w") as f:
@@ -50,7 +52,7 @@ def toggle_display():
                     f.write("detect")
             uinput_device.emit_click(uinput.KEY_WAKEUP)
         else:
-            #off
+            # off
             if not DISABLE_POWER_OFF_DRM:
                 with open(os.path.join(drm_panel_path, "status"), "w") as f:
                     f.write("off")

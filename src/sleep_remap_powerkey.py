@@ -1,14 +1,14 @@
-import struct
-import os
 import fcntl
+import os
 import select
-import uinput
+import struct
 import threading
 from time import time
 
+import uinput
+
 from find_power_key import find_power_key
 from sleep_display_control import toggle_display
-
 
 EVENT_DEVICE = find_power_key()
 KEY_POWER = 116
@@ -41,17 +41,27 @@ with open(EVENT_DEVICE, "rb") as f:
                     if not event_data:
                         break
 
-                    sec, usec, event_type, code, value = struct.unpack("qqHHi", event_data)
+                    sec, usec, event_type, code, value = struct.unpack(
+                        "qqHHi", event_data
+                    )
 
                     if event_type == 1 and code == KEY_POWER:
                         if value == 1:
                             print(f"SRP: power key down input detected.")
                             last_key_down_timestamp = current_time
-                            input_power_timer = threading.Timer(HOLD_TRIGGER_SEC, timer_input_power_task, args=(uinput_device,))
+                            input_power_timer = threading.Timer(
+                                HOLD_TRIGGER_SEC,
+                                timer_input_power_task,
+                                args=(uinput_device,),
+                            )
                             input_power_timer.start()
                         else:
                             print(f"SRP: power key up input detected.")
-                            if input_power_timer != None and (current_time - last_key_down_timestamp) < HOLD_TRIGGER_SEC:
+                            if (
+                                input_power_timer != None
+                                and (current_time - last_key_down_timestamp)
+                                < HOLD_TRIGGER_SEC
+                            ):
                                 input_power_timer.cancel()
                                 toggle_display()
 

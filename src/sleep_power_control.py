@@ -1,13 +1,16 @@
 import os
 import time
+
 from inotify_simple import INotify, flags
-#from find_drm_panel import find_drm_panel
+
+# from find_drm_panel import find_drm_panel
 from find_backlight import find_backlight
 from find_internal_kb import find_internal_kb
 
 SAVING_CPU_FREQ = os.environ.get("SAVING_CPU_FREQ")
 DISABLE_POWER_OFF_KB = os.environ.get("DISABLE_POWER_OFF_KB") == "yes"
 DISABLE_CPU_MIN_FREQ = os.environ.get("DISABLE_CPU_MIN_FREQ") == "yes"
+
 
 def control_by_state(state):
     global kb_device_path
@@ -46,7 +49,7 @@ def control_by_state(state):
 
 
 backlight_path = find_backlight()
-#drm_panel_path = find_drm_panel()
+# drm_panel_path = find_drm_panel()
 kb_device_path = find_internal_kb()
 kb_device_id = os.path.basename(kb_device_path)
 usb_driver_path = "/sys/bus/usb/drivers/usb"
@@ -55,7 +58,7 @@ cpu_policy_path = "/sys/devices/system/cpu/cpufreq/policy0"
 if not backlight_path:
     raise Exception("there's no matched backlight")
 
-#if not drm_panel_path:
+# if not drm_panel_path:
 #    raise Exception("there's no matched drm panel")
 
 if not kb_device_path:
@@ -88,8 +91,8 @@ backlight_bl_path = os.path.join(backlight_path, "bl_power")
 with open(backlight_bl_path, "r") as f:
     screen_state = f.read().strip()
 
-#drm_enabled_path = os.path.join(drm_panel_path, "enabled")
-#with open(drm_enabled_path, "r") as f:
+# drm_enabled_path = os.path.join(drm_panel_path, "enabled")
+# with open(drm_enabled_path, "r") as f:
 #    screen_state = f.read().strip()
 
 try:
@@ -125,4 +128,3 @@ while True:
 
     except Exception as e:
         print(f"Error occurred: {e}")
-
