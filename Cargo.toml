@@ -1,0 +1,13 @@
+[package]
+name = "uconsole-sleep"
+version = "0.1.0"
+edition = "2021"
+description = "Sleep / power-key management for the ClockworkPi uConsole (Rust port)"
+publish = false
+
+[dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
